@@ -45,7 +45,7 @@ a{color:inherit}
 
 /* ===== PANTALLA DE CARGA ===== */
 body.lock{overflow:hidden}
-#intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(ellipse at 50% 45%,#fff 0%,#fbf6f5 60%,#f6e9e8 100%);cursor:pointer;transition:transform .75s cubic-bezier(.7,0,.2,1)}
+#intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(ellipse at 50% 45%,#fff 0%,#fbf6f5 60%,#f6e9e8 100%);cursor:pointer;transition:transform .5s cubic-bezier(.7,0,.2,1)}
 #intro.out{transform:translateY(-100%)}
 #intro .lg{width:min(340px,72vw);opacity:0;transform:translateY(14px) scale(.96);animation:lgIn .7s .1s cubic-bezier(.2,.8,.2,1) forwards}
 #intro .tg{font:600 12px Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#8a807d;opacity:0;animation:lgIn .6s .35s ease forwards}
@@ -181,6 +181,12 @@ body.lock{overflow:hidden}
 .err .em{display:block}.err .fh{display:none}
 .err{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.qk{margin:0 0 12px}
+.chips-q{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips-q button{padding:9px 14px;border-radius:999px;border:1.5px solid var(--line,#e7e1df);background:#fff;font:600 14px/1 Inter,sans-serif;color:var(--ink,#141212);cursor:pointer;transition:.15s}
+.chips-q button.on{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 6px 14px rgba(232,72,73,.3)}
+.legal-mini{margin:10px 0 0;font-size:11.5px;line-height:1.45;color:var(--muted);text-align:center}
+.legal-mini a{color:inherit}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--muted);margin:4px 0 14px;cursor:pointer}
 .consent input{margin-top:2px;width:18px;height:18px;accent-color:var(--red);flex:none}
 .summary{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 14px}
@@ -377,7 +383,7 @@ footer a{color:#fff}
       <div class="chead">
         <div class="ch-row">
           <h3 id="ch-t">Encuentra tu coche</h3>
-          <div class="st" id="ch-s">Paso 1 · 30 segundos</div>
+          <div class="st" id="ch-s">Solo 2 datos · 10 segundos</div>
           <a class="stock-cta" id="stock-cta" href="#coches"><span class="sc-th" id="sc-th"></span><span class="l">Ver coches</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
         </div>
         <div class="pbar"><div class="fill" id="pfill"></div><div class="mv" id="pcar" data-car></div></div>
@@ -433,16 +439,27 @@ footer a{color:#fff}
         </div>
 
         <div class="step" data-step="contacto">
-          <div class="q">¿A quién llamamos?</div>
+          <div class="q" id="q-contact">Te llamamos con las mejores opciones</div>
           <div class="summary" id="summary"></div>
+          <div class="qk" id="qk">
+            <div class="ql">¿Qué buscas? <span class="opt-tag">(opcional)</span></div>
+            <div class="chips-q" role="radiogroup" aria-label="Tipo de coche">
+              <button type="button" data-t="Compacto / utilitario">Compacto</button>
+              <button type="button" data-t="SUV">SUV</button>
+              <button type="button" data-t="Familiar / monovolumen">Familiar</button>
+              <button type="button" data-t="4x4 / todoterreno">4x4</button>
+              <button type="button" data-t="Berlina / premium">Premium</button>
+            </div>
+          </div>
           <div class="field" id="f-name"><input type="text" name="nombre" id="in-n" placeholder=" " autocomplete="given-name"><label for="in-n">Nombre</label><div class="em">Escribe tu nombre.</div></div>
-          <div class="field" id="f-phone"><input type="tel" name="telefono" id="in-t" placeholder=" " autocomplete="tel" inputmode="tel"><label for="in-t">Teléfono (WhatsApp)</label><div class="em">Teléfono no válido (9 cifras).</div></div>
-          <label class="consent" id="f-consent"><input type="checkbox" name="consentimiento" value="si"><span>Acepto que Manchacars me contacte sobre mi solicitud según su <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.<span class="em">Necesitamos tu permiso para contactarte.</span></span></label>
-          <button class="btn" type="submit" id="send"><span>Quiero mi propuesta</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+          <div class="field" id="f-phone"><input type="tel" name="telefono" id="in-t" placeholder=" " autocomplete="tel" inputmode="tel"><label for="in-t">Teléfono</label><div class="em">Teléfono no válido (9 cifras).</div></div>
+          <input type="checkbox" name="consentimiento" value="si" checked hidden>
+          <button class="btn" type="submit" id="send"><span>Que me llamen</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
           <div class="trust">
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Sin compromiso</span>
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Respuesta rápida</span>
           </div>
+          <p class="legal-mini">Al pulsar aceptas que Manchacars te contacte sobre tu solicitud según su <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</p>
         </div>
 
         <div class="step" data-step="done">
@@ -511,7 +528,7 @@ footer a{color:#fff}
   <div style="margin-top:6px"><a href="tel:+34926841483">926 84 14 83</a> · <a href="mailto:ventas@manchacars.com">ventas@manchacars.com</a> · <a href="https://www.manchacars.com/">manchacars.com</a> · <a href="privacidad.html">Privacidad</a></div>
 </footer>
 
-<div class="sticky" id="sticky"><div class="t" id="sticky-t"><b>Encuentra tu coche</b>30 segundos</div><a href="#formulario" id="sticky-a">Empezar</a></div>
+<div class="sticky" id="sticky"><div class="t" id="sticky-t"><b>Te llamamos gratis</b>Solo nombre y teléfono</div><a href="#formulario" id="sticky-a">Que me llamen</a></div>
 <canvas id="confetti"></canvas>
 
 <script src="coches.js"></script>
@@ -659,14 +676,14 @@ addEventListener("pagehide", () => { if(state.started && !state.submitted) track
     if(done) return; done = true;
     el.style.setProperty("--p", 1); pct.textContent = "100%";
     el.classList.add("go");
-    setTimeout(() => { el.classList.add("out"); document.body.classList.remove("lock"); document.body.classList.add("ready"); updateSticky(); }, reduce ? 0 : 650);
-    setTimeout(() => el.remove(), reduce ? 50 : 1450);
+    setTimeout(() => { el.classList.add("out"); document.body.classList.remove("lock"); document.body.classList.add("ready"); updateSticky(); }, reduce ? 0 : 280);
+    setTimeout(() => el.remove(), reduce ? 50 : 850);
   };
   el.addEventListener("click", finish);
   if(reduce || document.hidden){ finish(); return; }
-  setTimeout(finish, 5200);                       // red de seguridad: nunca se queda atascada
+  setTimeout(finish, 1300);                       // red de seguridad: nunca se queda atascada
   document.addEventListener("visibilitychange", () => { if(document.hidden) finish(); });
-  const t0 = performance.now(), MIN = 2000, MAX = 4500;
+  const t0 = performance.now(), MIN = 450, MAX = 900;
   (function tick(now){
     if(done) return;
     const t = now - t0;
@@ -756,8 +773,8 @@ $("#sc-th").innerHTML = FEAT.slice(0,3).map(c => `<img src="${img(c)}" alt="">`)
 /* ===================== FORMULARIO ===================== */
 const form = $("#wiz");
 const state = { car:null, cur:0, started:false, submitted:false };
-const FLOW_ANY = ["tipo","presupuesto","plan","contacto"];
-const FLOW_CAR = ["plan","contacto"];
+const FLOW_ANY = ["contacto"];   // formulario corto: solo nombre y teléfono (+ tipo opcional)
+const FLOW_CAR = ["contacto"];
 const flow = () => state.car ? FLOW_CAR : FLOW_ANY;
 const TIPO_FORM = { Compacto:"Compacto / utilitario", SUV:"SUV", Familiar:"Familiar / monovolumen", "4x4":"4x4 / todoterreno", Berlina:"Berlina / premium" };
 const bucket = p => p <= 8000 ? "Hasta 8.000 €" : p <= 12000 ? "8.000 – 12.000 €" : p <= 18000 ? "12.000 – 18.000 €" : p <= 25000 ? "18.000 – 25.000 €" : "Más de 25.000 €";
@@ -805,12 +822,13 @@ function render(){
   const pc = $("#pcar"); pc.style.left = (p*100) + "%"; pc.style.transform = `translateX(${-85*p}%)`;
   pc.classList.add("still"); clearTimeout(render.t);
   requestAnimationFrame(() => { pc.classList.remove("still"); render.t = setTimeout(() => pc.classList.add("still"), 650); });
-  $("#ch-s").textContent = name === "contacto" ? "Último paso · sin compromiso" : `Paso ${state.cur+1} de ${f.length}`;
+  $("#ch-s").textContent = name === "contacto" ? "Solo 2 datos · 10 segundos" : `Paso ${state.cur+1} de ${f.length}`;
   $("#back").classList.toggle("show", state.cur > 0);
   $("#hint").style.visibility = name === "contacto" ? "hidden" : "visible";
   $("#nav2").classList.toggle("ready", name !== "contacto" && valid(name));
   $("#stock-cta").hidden = !!state.car || state.submitted;
   if(name === "contacto") summary();
+  $("#qk").hidden = !!state.car;
   updateSticky();
 }
 function go(d){
@@ -840,6 +858,16 @@ function prefs(){
   const c = state.car;
   return { tipo: c ? TIPO_FORM[c.tipo] : val("tipo"), presupuesto: c ? bucket(c.precio) : val("presupuesto"), combustible: c ? c.comb : "" };
 }
+// Tipo de coche opcional (un toque): marca el radio oculto "tipo"
+$("#qk").addEventListener("click", e => {
+  const b = e.target.closest("button[data-t]"); if(!b) return;
+  const on = !b.classList.contains("on");
+  $$("#qk button").forEach(x => x.classList.toggle("on", x === b && on));
+  form.querySelectorAll('input[name="tipo"]').forEach(r => r.checked = on && r.value === b.dataset.t);
+  if(!state.started){ state.started = true; track("FormStart"); }
+  track("TipoChip", {tipo: on ? b.dataset.t : ""});
+  if(on && matchMedia("(hover:hover)").matches && !$("#in-n").value) $("#in-n").focus({preventScroll:true});
+});
 function summary(){
   const p = prefs(), c = state.car;
   $("#summary").innerHTML = [c && nombre(c), !c && p.tipo, !c && p.presupuesto, val("cuando"), val("pago")]
@@ -892,17 +920,14 @@ $("#back").onclick = () => go(-1);
 $("#nextb").onclick = () => go(1);
 
 function score(){
-  const s = n => +(form.querySelector(`input[name="${n}"]:checked`)?.dataset.s || 0);
-  const pres = state.car ? 2 : s("presupuesto");
-  const t = pres + s("cuando") + s("pago") + (state.car ? 1 : 0);
-  return t >= 6 ? "caliente" : t >= 4 ? "templado" : "frio";
+  // Formulario corto: ha elegido un coche concreto = caliente; si no, templado
+  return state.car ? "caliente" : "templado";
 }
 
 form.addEventListener("submit", async e => {
   e.preventDefault();
   const errs = [];
   ["f-name","f-phone"].forEach(id => { const bad = !checkField(id); $("#"+id).classList.toggle("err", bad); if(bad) errs.push(id); });
-  const cb = !form.consentimiento.checked; $("#f-consent").classList.toggle("err", cb); if(cb) errs.push("f-consent");
   if(errs.length){ track("Formulario_Error_Datos", {campos: errs.join(",")}); $("#"+errs[0]).querySelector("input")?.focus(); return; }
   checkContacto(); track("Formulario_Click_Enviar", {con_coche: !!state.car});
   const c = state.car, p = prefs(), tel = telClean();
@@ -990,7 +1015,7 @@ form.addEventListener("submit", async e => {
     } }catch(_){}
   }catch(err){
     track("Formulario_Error_Envio", {error: String(err && err.message || err).slice(0, 80)});
-    btn.disabled = false; btn.querySelector("span").textContent = "Quiero mi propuesta";
+    btn.disabled = false; btn.querySelector("span").textContent = "Que me llamen";
     alert("No se ha podido enviar. Inténtalo de nuevo en unos segundos.");
   }
 });
@@ -1019,9 +1044,9 @@ function updateSticky(){
   $("#sticky").classList.toggle("show", !cardVisible && !state.submitted && !document.body.classList.contains("lock"));
   const left = flow().length - state.cur, c = state.car;
   $("#sticky-t").innerHTML = c ? `<b>${esc(nombre(c))}</b>Te quedan ${left} paso${left>1?"s":""}`
-    : !state.started ? "<b>Encuentra tu coche</b>30 segundos"
+    : !state.started ? "<b>Te llamamos gratis</b>Solo nombre y teléfono"
     : `<b>Te quedan ${left} paso${left>1?"s":""}</b>Tus respuestas siguen ahí`;
-  $("#sticky-a").textContent = state.started ? "Continuar" : "Empezar";
+  $("#sticky-a").textContent = "Que me llamen";
 }
 renderList();
 render();
